@@ -1,73 +1,76 @@
-# React + TypeScript + Vite
+# Jokes Viewer Application 🎭
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A modern, responsive, and beautifully animated React application built to display random jokes fetched from the FreeAPI. This project focuses on delivering a premium user experience with smooth transitions and an intuitive interface.
 
-Currently, two official plugins are available:
+## 🚀 Live Demo & Repository
+- **Repository:** [https://github.com/Ritesh591/jokes-viewer-freeapi](https://github.com/Ritesh591/jokes-viewer-freeapi)
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## ✨ Features
 
-## React Compiler
+- **Random Joke Fetching:** Uses the `api.freeapi.app` public endpoint to fetch a diverse collection of random jokes.
+- **Premium Dark Mode:** A sleek, fully integrated dark mode switch that remembers your preference using local storage.
+- **Fluid Animations:** Leveraging Framer Motion for elegant entrance animations, staggering effects, and layout transitions.
+- **Responsive Layout:** A masonry-style grid that perfectly adapts to mobile, tablet, and desktop screens.
+- **Clean Architecture:** Built using functional components, modern React hooks (`useState`, `useEffect`), and a clean, maintainable structure.
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## 🛠️ Technology Stack
 
-## Expanding the ESLint configuration
+- **Framework:** React 19 + Vite
+- **Styling:** Tailwind CSS (v4)
+- **Animations:** Framer Motion
+- **Icons:** Lucide React
+- **Language:** TypeScript
+- **Package Manager:** Bun
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+## 📦 Local Development
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+To run this project locally, follow these steps:
 
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
+1. **Clone the repository**
+   ```bash
+   git clone git@github.com:Ritesh591/jokes-viewer-freeapi.git
+   cd jokes-viewer-application
+   ```
 
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+2. **Install dependencies**
+   ```bash
+   bun install
+   ```
+
+3. **Start the development server**
+   ```bash
+   bun dev
+   ```
+
+4. **Open in browser**
+   Navigate to `http://localhost:5173` (or the port specified in your terminal) to view the application.
+
+## 📁 Project Structure
+
+```
+src/
+├── components/          # Reusable UI components
+│   ├── JokeCard.tsx     # Animated card component for displaying individual jokes
+│   └── ThemeToggle.tsx  # Dark/Light mode toggle switch
+├── lib/                 # Utility functions
+│   └── utils.ts         # clsx and tailwind-merge helper
+├── App.tsx              # Main application container and data fetching logic
+├── index.css            # Tailwind configuration and base theme variables
+└── main.tsx             # Application entry point
 ```
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+## 🔌 API Integration
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+The application integrates with the following endpoint:
+`https://api.freeapi.app/api/v1/public/randomjokes`
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-```
+Since the API returns paginated results, the application dynamically generates a random `page` query parameter (between 1 and 140) alongside a `limit=10` parameter. This ensures that every click of the "Shuffle Jokes" button returns a completely fresh set of jokes.
+
+## 🎨 Design Decisions
+
+- **Color Palette:** carefully selected accessible contrasting colors for both Light and Dark themes to ensure legibility.
+- **Typography:** Uses native system fonts (`system-ui`) for the best performance and localized typography experience.
+- **State Management:** Handled locally within `App.tsx` as the data scope is strictly limited to the presentation view.
+
+---
+*Created as part of a front-end development assignment focusing on API integration, responsive design, and state management.*
